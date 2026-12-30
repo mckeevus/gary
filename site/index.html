@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gary — You forgot what you lifted. Gary didn't.</title>
+<meta name="description" content="Gary reads your Hevy history, works out when you've earned more weight, and loads it into your next workout once you say yes.">
+<link rel="icon" href="gary-logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#22252b; --panel:#2b2f36; --ink:#fff8ea; --muted:#ddd6c6;
+    --orange:#ff7a1a; --orange-deep:#e85d04; --line:#3a3f47;
+    --s1:8px; --s2:16px; --s3:24px; --s4:48px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 var(--s3)}
+  header{display:flex;align-items:center;gap:var(--s2);padding:var(--s3) 0}
+  header img{width:52px;height:52px;border-radius:10px;image-rendering:pixelated}
+  header .name{font-family:"Press Start 2P",monospace;font-size:20px;letter-spacing:1px;color:var(--ink)}
+  header nav{margin-left:auto;display:flex;gap:var(--s3);font-size:14px}
+  header nav a{color:var(--muted);text-decoration:none}
+  header nav a:hover{color:var(--orange)}
+  .hero{display:grid;grid-template-columns:1.25fr .75fr;gap:var(--s3);align-items:center;padding:var(--s4) 0 var(--s3)}
+  .hero img{width:100%;max-width:340px;justify-self:end;border-radius:16px;image-rendering:pixelated}
+  .hero h1{font-family:"Press Start 2P",monospace;font-size:clamp(22px,4vw,38px);line-height:1.4;text-wrap:balance}
+  .hero h1 .o{color:var(--orange)}
+  .hero p{color:var(--muted);font-size:18px;margin:var(--s2) 0 var(--s3);max-width:52ch}
+  .hero p + p{margin-top:calc(var(--s2) * -1)}
+  .cta{display:inline-block;background:var(--orange);color:#1d1408;font-weight:800;
+       padding:var(--s2) var(--s3);border-radius:10px;text-decoration:none;font-size:16px;
+       box-shadow:0 5px 0 var(--orange-deep)}
+  .cta:active{transform:translateY(3px);box-shadow:0 2px 0 var(--orange-deep)}
+  .fineprint{font-size:13px;color:var(--muted);margin-top:var(--s2)}
+  .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+          padding:var(--s2) 0;font-weight:800;font-size:12px;letter-spacing:1px;color:var(--orange);
+          line-height:1.8}
+  .ticker .nobr{white-space:nowrap}
+  .nobr{white-space:nowrap}
+  section{padding:var(--s4) 0 0}
+  h1{color:var(--ink)}
+  h2{font-family:"Press Start 2P",monospace;font-size:clamp(17px,2.6vw,24px);line-height:1.5;margin-bottom:var(--s2);color:var(--ink);text-wrap:balance}
+  .sub{color:var(--muted);max-width:64ch;margin-bottom:var(--s3);font-size:17px}
+  .sub:last-child{margin-bottom:0}
+  .note{color:var(--muted);max-width:64ch;margin-top:var(--s3);font-size:17px;text-align:left}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2)}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2)}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s2)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:var(--s3)}
+  .card h3{font-size:17px;margin-bottom:var(--s1);color:var(--ink)}
+  .card p{color:var(--muted);font-size:15px}
+  #agents .card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;margin-bottom:var(--s2)}
+  .card .num{font-weight:800;color:var(--orange);font-size:20px;display:block;margin-bottom:var(--s2)}
+  .strip{border-top:1px solid var(--line);margin-top:var(--s3);padding-top:var(--s3)}
+  .strip h3{font-size:17px;margin-bottom:var(--s1);color:var(--ink)}
+  .strip p{color:var(--muted);font-size:15px}
+  .deal{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:var(--s3)}
+  .deal p{color:var(--muted);max-width:70ch}
+  .deal p + p{margin-top:var(--s2)}
+  .deal strong{color:var(--ink);display:block;margin-bottom:var(--s1)}
+  ul.clean{list-style:none}
+  ul.clean li{padding:var(--s1) 0;border-bottom:1px solid var(--line);color:var(--muted)}
+  ul.clean li:last-child{border-bottom:none}
+  footer{border-top:1px solid var(--line);margin-top:var(--s4);padding:var(--s3) 0 var(--s4);color:var(--muted);font-size:13px}
+  footer p + p{margin-top:var(--s1)}
+  @media (max-width:820px){.hero{grid-template-columns:1fr}.hero img{justify-self:start;max-width:260px}.grid,.grid2,.grid4{grid-template-columns:1fr}header nav{display:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <img src="gary-logo.webp" alt="Gary, pixel art logo">
+    <div class="name">GARY</div>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#does">What Gary does</a>
+      <a href="#catch">What's the catch?</a>
+      <a href="#deal">The deal</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>CONNECT HEVY TO YOUR AI AGENT. <span class="o" style="display:block;margin-top:16px">GARY WILL TELL YOU WHAT TO <span class="nobr">LIFT NEXT.</span></span></h1>
+      <p>Hevy logs it. Gary tells you what's next. He reads your history against the rep ranges in your own routine notes, calls the next weight or the next reps, and loads it into your Hevy routine once you say yes.</p>
+      <p>And Gary doesn't live here. He lives inside your personal AI agent, Muse or whichever one runs your life.</p>
+      <a class="cta" href="/connect">Connect Gary, he's free</a>
+      <div class="fineprint">Works with a free Hevy account. You'll need your own AI agent, which is where Gary lives.</div>
+    </div>
+    <img src="gary-logo.webp" alt="Gary, a pixel art gym bloke with a clipboard, a whistle, and your complete training history">
+  </div>
+
+  <div class="ticker"><span class="nobr">GARY KNOWS YOU SKIPPED THURSDAY</span> &nbsp;///&nbsp; <span class="nobr">GARY SAW THE PLATEAU</span> &nbsp;///&nbsp; <span class="nobr">GARY HAS THE RECEIPTS</span> &nbsp;///&nbsp; <span class="nobr">GARY HAS SEEN YOUR 100 DAY BREAK</span></div>
+
+
+
+  <section id="problem">
+    <h2>YOU'RE DOING THE LOGGING. YOU'RE STILL DOING <span class="nobr">THE GUESSING.</span></h2>
+    <p class="sub">Hevy records every set of the routine you built, then leaves you standing in front of the bar working out the next one. Its suggested weights just replay your last session, and Trainer's progression only works on Trainer programs, not your own routines. After a break it's worse: you forget where you left off, then either load up like nothing happened, or lift like you're made of biscuits.</p>
+    <p class="sub">I ran my own 93 workouts through Gary. My bench had sat at 80kg for 15 months while my reps crept from 7 to 10. I had earned more weight months earlier and never taken it. The answer was in my log the whole time. Nothing read it.</p>
+  </section>
+
+  <section id="agents">
+    <h2>YOUR AGENT TRAINS <span class="nobr">WITH GARY.</span></h2>
+    <p class="sub">Gary lives in your agent, not in another app. These are the three he trains most.</p>
+    <div class="grid">
+      <div class="card"><img src="agent-muse.webp" alt="Gary spotting the Muse character on a bench press" ><h3>Muse</h3><p>Benches on Mondays. Gary calls the weight, Muse just has to push it.</p></div>
+      <div class="card"><img src="agent-dot.webp" alt="Gary coaching Dot from ChatGPT through a deadlift" ><h3>Dot</h3><p>Deadlifts on Wednesdays. Glasses optional. Effort is not.</p></div>
+      <div class="card"><img src="agent-duet.webp" alt="Gary supervising the Duet character curling a huge dumbbell" ><h3>Duet</h3><p>Curls on Fridays. Gary is still deciding if that counts as a personality.</p></div>
+    </div>
+    <p class="note">No agent of your own yet? Gary can't move in. That's the deal, and it's deliberate.</p>
+  </section>
+
+  <section id="how">
+    <h2>HOW IT WORKS</h2>
+    <div class="grid4">
+      <div class="card"><span class="num">1</span><h3>Connect Hevy</h3><p>One click. No spreadsheets, no copying, no swearing.</p></div>
+      <div class="card"><span class="num">2</span><h3>Connect your agent</h3><p>Gary hands you a personal key. Give it to Muse, or whichever personal AI agent you use. That's who Gary talks to, and how he talks to you.</p></div>
+      <div class="card"><span class="num">3</span><h3>Train</h3><p>Do your sets and log them like normal. Gary is watching, in the nicest legal sense.</p></div>
+      <div class="card"><span class="num">4</span><h3>Approve</h3><p>Your agent brings you Gary's call before anything changes: what you did last time, what to lift next, and the sessions that prove it. You say yes, and it's waiting in Hevy when you turn up.</p></div>
+    </div>
+  </section>
+
+  <section id="does">
+    <h2>WHAT GARY DOES</h2>
+    <div class="grid2">
+      <div class="card"><h3>Calls the next lift</h3><p>Hit the top of your rep range and Gary moves you up: 2.5kg, or 5 on the big lifts. Short of the top, he adds reps instead.</p></div>
+      <div class="card"><h3>Spots the stall</h3><p>Before it has its first birthday. A hold is same weight on purpose. A stall is same weight by accident. Gary knows the difference, and says which one you're in.</p></div>
+      <div class="card"><h3>Handles the comeback</h3><p>Miss two weeks or more and Gary picks up where you left off: 70, 80, 90, then 100 percent of what you were lifting. Not your old weights thrown straight back at you.</p></div>
+      <div class="card"><h3>Updates Hevy</h3><p>Only when you say yes. The call lands in your existing routine, so your next session is set before you walk in.</p></div>
+    </div>
+    <div class="strip"><h3>Checks in</h3><p>Skip a session and he'll notice. Politely. The first time.</p></div>
+  </section>
+
+  <section id="catch">
+    <h2>WHAT'S THE CATCH?</h2>
+    <p class="sub">It's free.</p>
+    <p class="sub">The one thing Gary asks of you: bring your own agent. Gary is not another chatbot bolted onto a logbook, and he is not coming to live in an app. He connects Hevy to the personal AI agent you already have. No agent yet? Gary can't move in, and that's deliberate. Your training talks to the AI you chose, not one we picked for you. He works on your own routines, not a Trainer program, and he works on a free Hevy account.</p>
+  </section>
+
+  <section id="deal">
+    <h2>THE DEAL</h2>
+    <div class="deal">
+      <p><strong>Disconnect whenever, for whatever reason.</strong> Life happens. The moment you disconnect Gary, we delete everything we hold. Tokens, cache, Gary's memory of you. Gone.</p>
+      <p><strong>Your data was never ours.</strong> Your training history lives in Hevy and stays yours. We are just the layer that reads it well.</p>
+      <p><strong>Come back any time.</strong> Open arms. Gary re-reads your history, rebuilds the picture, ramps included, and off you trot. No hard feelings. He's kept your spot.</p>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <h2>PRIVACY, IN PLAIN WORDS</h2>
+    <ul class="clean">
+      <li>We don't train any models on your data.</li>
+      <li>What goes to your AI agent is covered by that provider's terms, and we show you what's shared before you connect.</li>
+      <li>We never pool your numbers with anyone else's.</li>
+      <li>What Gary stores is the minimum he needs to work: your connection, and his own notes on your training, what he prescribed and where you're up to. He doesn't keep a copy of your whole Hevy history, and he never sees your password.</li>
+      <li>We only ask for workouts, routines, exercises and your profile. Your body measurements are your business.</li>
+      <li>Disconnect and we delete what we hold. Your history stays in Hevy, where it lives.</li>
+    </ul>
+  </section>
+
+  <section id="get">
+    <h2>ONE LAST THING</h2>
+    <p class="sub">Don't connect Gary if you're emotionally attached to 60kg, you enjoy doing maths between sets, or you'd rather nobody mentioned Thursday.</p>
+    <a class="cta" href="/connect">Let Gary have a look</a>
+    <div class="fineprint">It's free. Worst case, he tells you you're doing fine, which would be a first for Gary.</div>
+  </section>
+
+  <footer>
+    <p>Gary is an independent companion for Hevy. He is not operated, sponsored or endorsed by Hevy. He is just Gary.</p>
+    <p>Built for Hevy Labs 2027. Gary is in early testing.</p>
+  </footer>
+
+</div>
+
+</body>
+</html>

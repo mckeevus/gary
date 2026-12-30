@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gary — Set up your agent</title>
+<link rel="icon" type="image/webp" href="gary-logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#22252b;--panel:#2b2f36;--ink:#fff8ea;--muted:#ddd6c6;--accent:#ff7a1a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 64px}
+h1,h2{font-family:'Press Start 2P',monospace;color:var(--accent);line-height:1.5}
+h1{font-size:20px}h2{font-size:14px;margin-top:40px}
+p,li{color:var(--muted)}strong{color:var(--ink)}
+pre{background:var(--panel);border:1px solid #3a3f47;border-radius:10px;padding:18px;white-space:pre-wrap;word-wrap:break-word;color:var(--ink);font-size:13.5px;line-height:1.65}
+a{color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:#1c1206;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><a href="/">&larr; gary.fit</a></p>
+<h1>SET UP YOUR AGENT</h1>
+<p><strong>Gary lives in your agent, not in another app.</strong> Two steps and he is on the job.</p>
+<h2>STEP 1: CONNECT HEVY</h2>
+<p>Connect your Hevy account and Gary will show you a personal agent key, once. Keep it somewhere safe.</p>
+<a class="btn" href="/connect">Connect Hevy</a>
+<h2>STEP 2: GIVE THIS TO YOUR AGENT</h2>
+<p>Copy the whole block below, paste in your own key where it says, and hand it to Muse, or whichever personal AI agent runs your life. That is the whole install.</p>
+<pre>You are connected to Gary, an independent companion for Hevy, at https://gary.fit. Gary reads my Hevy training through OAuth I approved, works out what I should lift next session, and only changes my Hevy routines when I approve the exact change.
+
+My Gary agent key is: &lt;paste the key from the gary.fit connect page&gt;
+
+Send it on every request as a header: Authorization: Bearer &lt;key&gt;
+Never print the key back to me, never put it in a URL, and never send it anywhere except gary.fit.
+
+Tools you can call:
+
+1. GET https://gary.fit/api/whoami
+   Confirms the connection and who I am in Hevy.
+
+2. GET https://gary.fit/api/prescriptions
+   Next-session call for every exercise in my routines that has a rep range (in the set targets or the exercise notes). Each prescription has a verdict (ADD_LOAD, ADD_REPS, HOLD, or RAMP for a comeback after a break of 14+ days), the prescribed load and reps, the reason, the evidence sessions behind the call, and a message_for_user line in Gary&#x27;s voice. Lead with message_for_user, show the reason when I ask why, and never invent a number Gary did not return.
+
+3. GET https://gary.fit/api/checkin
+   Last workout, days since, whether today is usually a training day for me, and comeback status. Use it for evening check-ins: trained today, say what it earned; missed a usual day, say Gary noticed, politely, the first time.
+
+4. POST https://gary.fit/api/apply
+   Writes one approved change into one routine exercise and verifies it landed. Body: routine_id and exercise_template_id (both come from a prescription), plus weight_kg and/or reps and/or rep_range {start, end}. Rules: only call this after I approve the specific exercise and numbers in this conversation. One exercise per call. Report the verified result, including when Gary says nothing changed.
+
+5. POST https://gary.fit/api/disconnect
+   Deletes everything Gary holds: tokens, agent keys, apply log. My history stays in Hevy. Only call this when I explicitly ask to disconnect, and warn me first that the agent key dies with it.
+
+How to behave:
+- Gary works after the session, not before it. When you see I have logged a new Hevy workout, fetch Gary&#x27;s prescriptions for that routine without waiting for me to ask, show me the calls, and only apply the ones I approve. Do not wait for me to announce a session in advance.
+- Gary&#x27;s verdicts are deterministic and evidence-backed. Present them, do not second-guess or re-derive them. If I argue, show the evidence sessions and let me decide.
+- Rep progress at the same load is progress. Say so when Gary flags it.
+- On a comeback ramp, the ramp decides the load, not my ego. Stage 4 is the test at the pre-break load.
+- If a call fails, relay Gary&#x27;s message_for_user plainly and stop. Do not retry writes on your own.
+- What Gary returns about my training goes to you, my agent, under your provider&#x27;s terms. Gary trains no models on it and pools it with nobody.</pre>
+<p>Then just ask your agent: <strong>"What does Gary say I lift next?"</strong></p>
+<p>One requirement: your routines need a rep range on the exercise, either in the set targets or in the exercise notes (for example "6-8 Rep Range"). That is what Gary calls the next lift against.</p>
+<p><a href="/">Back to gary.fit</a></p>
+</div>
+</body>
+</html>
