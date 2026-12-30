@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gary — Privacy Policy</title>
+<meta name="description" content="Gary's privacy policy, in plain words. What Gary stores, what he never touches, and how to delete it.">
+<link rel="icon" href="gary-logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#22252b; --panel:#2b2f36; --ink:#fff8ea; --muted:#ddd6c6;
+    --orange:#ff7a1a; --orange-deep:#e85d04; --line:#3a3f47;
+    --s1:8px; --s2:16px; --s3:24px; --s4:48px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 var(--s3)}
+  header{display:flex;align-items:center;gap:var(--s2);padding:var(--s3) 0}
+  header img{width:52px;height:52px;border-radius:10px;image-rendering:pixelated}
+  header .name{font-family:"Press Start 2P",monospace;font-size:20px;letter-spacing:1px;color:var(--ink)}
+  header nav{margin-left:auto;display:flex;gap:var(--s3);font-size:14px}
+  header nav a{color:var(--muted);text-decoration:none}
+  header nav a:hover{color:var(--orange)}
+  section{padding:var(--s4) 0 0}
+  h2{font-family:"Press Start 2P",monospace;font-size:clamp(17px,2.6vw,24px);line-height:1.5;margin-bottom:var(--s2);color:var(--ink)}
+  h3{font-size:17px;margin:var(--s3) 0 var(--s1);color:var(--ink)}
+  p{color:var(--muted);max-width:70ch;font-size:16px}
+  p + p{margin-top:var(--s2)}
+  ul.clean{list-style:none;max-width:70ch}
+  ul.clean li{padding:var(--s1) 0;border-bottom:1px solid var(--line);color:var(--muted)}
+  ul.clean li:last-child{border-bottom:none}
+  ul.clean strong{color:var(--ink)}
+  a{color:var(--orange)}
+  footer{border-top:1px solid var(--line);margin-top:var(--s4);padding:var(--s3) 0 var(--s4);color:var(--muted);font-size:13px}
+  @media (max-width:820px){header nav{display:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <img src="gary-logo.webp" alt="Gary, pixel art logo">
+    <div class="name">GARY</div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/#how">How it works</a>
+      <a href="/#privacy">Privacy</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2>PRIVACY POLICY, IN PLAIN WORDS</h2>
+    <p>Gary connects your Hevy account to your own AI agent so he can tell you what to lift next. This page says exactly what Gary stores, what he processes, and what he never touches. Last updated 31 December 2026.</p>
+
+    <h3>What Gary stores</h3>
+    <ul class="clean">
+      <li><strong>Your connection.</strong> Your Hevy user ID, username, and the OAuth access and refresh tokens that let Gary read and update your routines. Stored in Cloudflare KV.</li>
+      <li><strong>His own notes.</strong> A log of the changes Gary has prescribed and applied to your routines, and where you are up to in a comeback ramp.</li>
+    </ul>
+
+    <h3>What Gary processes but does not keep</h3>
+    <p>To make each call, Gary reads your workouts, routines, exercises and rep ranges from the Hevy API and compares your latest session against your history. That data is used for the calculation and is not copied into a Gary database. Gary does not keep a copy of your whole Hevy history. Your history stays in Hevy, where it lives.</p>
+
+    <h3>What Gary never touches</h3>
+    <ul class="clean">
+      <li>Your body measurements. Gary does not request that scope from Hevy, at all.</li>
+      <li>Your Hevy password. Gary never sees it. You sign in with Hevy directly through OAuth.</li>
+      <li>Your data is never sold, shared with advertisers, or pooled with anyone else's numbers.</li>
+      <li>No model training. We don't train any models on your data.</li>
+      <li>No analytics or advertising trackers run on gary.fit.</li>
+    </ul>
+
+    <h3>Your AI agent</h3>
+    <p>Gary lives inside your personal AI agent. What your agent receives from Gary is covered by that provider's terms, and Gary's connect flow shows you what is shared before you connect.</p>
+
+    <h3>Deleting your data</h3>
+    <p>Disconnect Gary from Hevy and we delete what we hold: your tokens and Gary's notes on your training. You can also revoke Gary's access at any time from your Hevy developer settings. Deleting Gary's data does not delete anything in Hevy itself.</p>
+
+    <h3>Questions</h3>
+    <p>Email <a href="mailto:garydoesit@muse.ai">garydoesit@muse.ai</a>.</p>
+  </section>
+
+  <footer>
+    <p>Gary is an independent project and is not affiliated with Hevy.</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
