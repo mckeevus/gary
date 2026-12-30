@@ -10,6 +10,9 @@ Rules (deterministic, no LLM):
 - Rep progression at fixed load is reported as progress even when load is unchanged.
 - Comeback Ramp: gap >=14 days between consecutive workouts triggers comeback mode.
   Ramp targets (of pre-break best load for that exercise): S1 70%, S2 80%, S3 90%, S4 100% (test).
+  Fast-track: crushing a stage (all sets at top of rep range at the prescribed load, with
+  RPE showing 2+ reps left in the tank on every set) skips the next stage, e.g. 70% -> 90%
+  or 80% -> 100% test. Never above 100%. No RPE logged means no fast-track.
   Detection also reports the lifter's actual restart loads vs the ramp.
 """
 import json, re, pathlib, datetime
@@ -104,7 +107,7 @@ def comeback_analysis(workouts, hist):
                     restarts.append({"exercise": title, "gap_days": g["gap_days"], "pre_break_kg": b_load, "restart_kg": a_load, "restart_pct": round(100*a_load/b_load) if b_load else None, "ramp_target_pct": 70})
     restarts.sort(key=lambda r: -r["gap_days"])
     return {"gaps_ge_14d": gaps, "restart_examples": restarts[:8],
-            "ramp_rule": "After >=14 days off: session 1 at 70% of pre-break load, then 80%, 90%, then test at 100%, advancing only if all sets land in the prescribed rep range."}
+            "ramp_rule": "After >=14 days off: session 1 at 70% of pre-break load, then 80%, 90%, then test at 100%, advancing only if all sets land in the prescribed rep range. Crushing a stage (top of range at the prescribed load, 2+ reps in the tank on every set) skips the next stage."}
 
 def main():
     workouts, routines = load_data()

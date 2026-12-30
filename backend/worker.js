@@ -240,11 +240,38 @@ function findGaps(workouts) {
 
 const RAMP_PCTS = [70, 80, 90, 100];
 
+// Did this session crush its ramp stage? True only when every prescribed
+// set hit the top of the rep range at the stage's prescribed load AND the
+// logged effort says there were still reps in the tank: every set's RPE at
+// least 2 points of RIR inside the prescribed target (or RPE <= 8 when no
+// per-set target exists). No RPE logged means no proof, so no fast-track.
+function crushedStage(session, prescription, stageLoad) {
+  if (!prescription || !session) return false;
+  const targetRirs = prescription.rir_per_set || [];
+  const sets = targetRirs.length ? session.sets.slice(0, targetRirs.length) : session.sets;
+  if (!sets.length) return false;
+  const ts = topSet(session.sets);
+  if (!ts || Math.abs((ts.weight_kg || 0) - stageLoad) > 2.5) return false;
+  return sets.every((s, i) => {
+    if (s.reps < prescription.rep_high) return false;
+    if (s.rpe === null || s.rpe === undefined) return false;
+    const target = i < targetRirs.length ? 10 - targetRirs[i] : 8;
+    return s.rpe <= target - 2;
+  });
+}
+
+function rampLoad(preBreak, pct) {
+  return pct >= 100 ? preBreak : Math.round(((preBreak * pct) / 100) / 2.5) * 2.5;
+}
+
 // Comeback Ramp state for one exercise, or null when no ramp is active.
 // Stage counts sessions of this exercise since the most recent break ended:
-// next session is stage sessionsBack+1 at 70 / 80 / 90 / test 100 percent of
-// the pre-break best load (best top set in the 60 days before the break).
-function rampFor(title, hist, gaps, lastWorkoutDate) {
+// next session is at 70 / 80 / 90 / test 100 percent of the pre-break best
+// load (best top set in the 60 days before the break). Fast-track: crushing
+// a stage (top of range at the prescribed load, 2+ reps in the tank on
+// every set) skips the next stage, e.g. 70 -> 90 or 80 -> 100 test. The
+// ramp never goes above 100 percent and stage 4 is always the test.
+function rampFor(title, hist, gaps, lastWorkoutDate, prescription) {
   const sessions = hist.get(title) || [];
   if (!sessions.length) return null;
   // Still away: no return session yet, so no completed gap exists. Stage 1
@@ -272,15 +299,30 @@ function rampFor(title, hist, gaps, lastWorkoutDate) {
     if (ts) preBreak = Math.max(preBreak, ts.weight_kg || 0);
   }
   if (!preBreak) return null;
-  const sessionsBack = sessions.filter((s) => s.date >= gap.break_end).length;
-  if (sessionsBack >= 4) return null;
-  const stage = sessionsBack + 1;
-  const pct = RAMP_PCTS[stage - 1];
-  const prescribed = stage === 4 ? preBreak : Math.round(((preBreak * pct) / 100) / 2.5) * 2.5;
+  const back = sessions.filter((s) => s.date >= gap.break_end);
+  // Walk the completed comeback sessions in order, advancing one stage per
+  // session, two when a stage was crushed. idx is the NEXT session's stage.
+  let idx = 0;
+  let fastTracked = false;
+  for (const s of back) {
+    if (idx >= RAMP_PCTS.length) break;
+    const stageLoad = rampLoad(preBreak, RAMP_PCTS[idx]);
+    if (idx < RAMP_PCTS.length - 2 && crushedStage(s, prescription, stageLoad)) {
+      idx += 2;
+      fastTracked = true;
+    } else {
+      idx += 1;
+      fastTracked = false;
+    }
+  }
+  if (idx >= RAMP_PCTS.length) return null;
+  const stage = idx + 1;
+  const pct = RAMP_PCTS[idx];
   return {
-    stage, pct, pre_break_load_kg: preBreak, prescribed_load_kg: prescribed,
-    sessions_back: sessionsBack, gap_days: gap.gap_days,
+    stage, pct, pre_break_load_kg: preBreak, prescribed_load_kg: rampLoad(preBreak, pct),
+    sessions_back: back.length, gap_days: gap.gap_days,
     break_start: gap.break_start, break_end: gap.break_end,
+    fast_tracked: fastTracked,
   };
 }
 
@@ -400,7 +442,7 @@ async function computePrescriptions(env, userId) {
   for (const [title, p] of prescriptions) {
     const base = nextLoadFor(title, hist, p);
     if (!base) continue;
-    const ramp = rampFor(title, hist, gaps, workouts.length ? dateOnly(workouts[workouts.length - 1].start_time) : null);
+    const ramp = rampFor(title, hist, gaps, workouts.length ? dateOnly(workouts[workouts.length - 1].start_time) : null, p);
     const item = { ...base, routine: p.routine, routine_id: p.routine_id, exercise_template_id: p.exercise_template_id };
     if (ramp) {
       item.verdict = "RAMP";
@@ -408,7 +450,8 @@ async function computePrescriptions(env, userId) {
       item.prescribed_load_kg = ramp.prescribed_load_kg;
       item.prescribed_reps = `${p.rep_low}-${p.rep_high}`;
       item.next = `${fmt(ramp.prescribed_load_kg)}kg x ${item.prescribed_reps} (ramp stage ${ramp.stage}, ${ramp.pct}% of ${fmt(ramp.pre_break_load_kg)}kg)`;
-      item.reason = `${ramp.gap_days} days off before ${ramp.break_end}. Ramp stage ${ramp.stage} of 4: ${ramp.pct}% of the pre-break best (${fmt(ramp.pre_break_load_kg)}kg). Base verdict without the ramp would have been ${base.verdict}.`;
+      item.reason = `${ramp.gap_days} days off before ${ramp.break_end}. Ramp stage ${ramp.stage} of 4: ${ramp.pct}% of the pre-break best (${fmt(ramp.pre_break_load_kg)}kg). Base verdict without the ramp would have been ${base.verdict}.`
+        + (ramp.fast_tracked ? " Fast-tracked: the last stage was crushed, top of the rep range at the prescribed load with 2+ reps left in the tank on every set, so Gary skips a stage." : "");
     }
     item.message_for_user = garyLineFor(item);
     out.push(item);

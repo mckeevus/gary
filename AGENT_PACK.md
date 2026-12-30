@@ -65,7 +65,9 @@ How to behave:
   sessions and let me decide.
 - Rep progress at the same load is progress. Say so when Gary flags it.
 - On a comeback ramp, the ramp decides the load, not my ego. Stage 4 is
-  the test at the pre-break load.
+  the test at the pre-break load. If Gary fast-tracks a stage (I crushed
+  the last one, top of the range with reps in the tank), present it as
+  Gary's call with his reason, not as me jumping ahead.
 - If a call fails, relay Gary's message_for_user plainly and stop. Do
   not retry writes on your own.
 - What Gary returns about my training goes to you, my agent, under your
