@@ -859,7 +859,7 @@ export default {
         ? `<h1>You're connected${who}. Gary's watching now.</h1>
            <p>In the nicest legal sense. One last thing: your agent needs its key. Give this to the agent you use, exactly as it is. It is how your agent talks to Gary for you, and it only ever appears here, once.</p>
            <code>${agentKey}</code>
-           <p>Then head to <a href="/agent">gary.fit/agent</a>, copy the setup block, paste in this key, and hand the whole thing to your agent. Then ask your agent what you should lift next. Gary has opinions and the receipts to back them.</p>`
+           <p>Then head to <a href="/agent">gary.fit/agent</a>, copy the setup block, paste in this key, and hand the whole thing to your agent. Then ask your agent what you should lift next. Gary has opinions and the numbers to back them.</p>`
         : `<h1>You're connected${who}. Gary's watching now.</h1>
            <p>In the nicest legal sense. Gary's notebook is still being bound, so this connection will not stick between visits just yet. Reconnect once he says the word and he will remember you properly.</p>`;
       const resp = page("You're in", successBody);
