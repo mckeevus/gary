@@ -891,6 +891,7 @@ export default {
     try {
       const assetReq = path === "/agent" ? new Request(new URL("/agent.html", request.url), request)
         : path === "/privacy" ? new Request(new URL("/privacy.html", request.url), request)
+        : path === "/terms" ? new Request(new URL("/terms.html", request.url), request)
         : request;
       const asset = await env.ASSETS.fetch(assetReq);
       if (asset.status !== 404) return asset;

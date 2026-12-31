@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gary — Terms of Service</title>
+<meta name="description" content="Gary's terms of service, in plain words. What Gary is, what he is not, and the deal when you connect him.">
+<link rel="icon" href="gary-logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#22252b; --panel:#2b2f36; --ink:#fff8ea; --muted:#ddd6c6;
+    --orange:#ff7a1a; --orange-deep:#e85d04; --line:#3a3f47;
+    --s1:8px; --s2:16px; --s3:24px; --s4:48px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 var(--s3)}
+  header{display:flex;align-items:center;gap:var(--s2);padding:var(--s3) 0}
+  header img{width:52px;height:52px;border-radius:10px;image-rendering:pixelated}
+  header .name{font-family:"Press Start 2P",monospace;font-size:20px;letter-spacing:1px;color:var(--ink)}
+  header nav{margin-left:auto;display:flex;gap:var(--s3);font-size:14px}
+  header nav a{color:var(--muted);text-decoration:none}
+  header nav a:hover{color:var(--orange)}
+  section{padding:var(--s4) 0 0}
+  h2{font-family:"Press Start 2P",monospace;font-size:clamp(17px,2.6vw,24px);line-height:1.5;margin-bottom:var(--s2);color:var(--ink)}
+  h3{font-size:17px;margin:var(--s3) 0 var(--s1);color:var(--ink)}
+  p{color:var(--muted);max-width:70ch;font-size:16px}
+  p + p{margin-top:var(--s2)}
+  ul.clean{list-style:none;max-width:70ch}
+  ul.clean li{padding:var(--s1) 0;border-bottom:1px solid var(--line);color:var(--muted)}
+  ul.clean li:last-child{border-bottom:none}
+  ul.clean strong{color:var(--ink)}
+  a{color:var(--orange)}
+  footer{border-top:1px solid var(--line);margin-top:var(--s4);padding:var(--s3) 0 var(--s4);color:var(--muted);font-size:13px}
+  @media (max-width:820px){header nav{display:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <img src="gary-logo.webp" alt="Gary, pixel art logo">
+    <div class="name">GARY</div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2>TERMS OF SERVICE, IN PLAIN WORDS</h2>
+    <p>These terms cover Gary, the service at gary.fit that connects your Hevy account to your own AI agent. By connecting Gary, you agree to them. Last updated 31 December 2026.</p>
+
+    <h3>What Gary is</h3>
+    <p>Gary reads your Hevy workouts and routines, works out what you should lift next based on the rep ranges in your own routine notes, and, only when you approve it, writes those changes into your Hevy routines. After a break of 14 days or more, Gary prescribes a comeback ramp instead of your pre-break loads.</p>
+
+    <h3>What Gary is not</h3>
+    <ul class="clean">
+      <li><strong>Not medical advice.</strong> Gary is a training log tool, not a coach, doctor or physiotherapist. His calls are arithmetic on your own logged history. If you are injured, returning from injury, or unsure whether a load is safe for you, get advice from a qualified professional and use your own judgment. You lift the weights, not Gary.</li>
+      <li><strong>Not part of Hevy.</strong> Gary is an independent project that uses the Hevy API. He is not affiliated with or endorsed by Hevy.</li>
+      <li><strong>Not a guarantee.</strong> Gary's prescriptions are suggestions based on your logged data. If your log is wrong, his calls will be wrong. You can ignore, edit or reject any call, and nothing is written to your routines without your approval.</li>
+    </ul>
+
+    <h3>The deal</h3>
+    <ul class="clean">
+      <li><strong>Free.</strong> Gary is free to use.</li>
+      <li><strong>Your agent, your terms.</strong> Gary runs inside your own AI agent. Your use of that agent is governed by its provider's terms, not these ones.</li>
+      <li><strong>As is.</strong> Gary is provided as is, without warranties of any kind. He may change, break or be discontinued at any time. To the maximum extent permitted by law, Gary's operator is not liable for any loss or injury arising from using Gary or following his prescriptions.</li>
+      <li><strong>Disconnect any time.</strong> Disconnecting deletes everything Gary holds about you, as described in the <a href="/privacy">privacy policy</a>. These terms end for you when you disconnect.</li>
+      <li><strong>Fair use.</strong> Don't use Gary to scrape, overload or interfere with the service or the Hevy API, and don't connect an account you don't own or have permission to use.</li>
+    </ul>
+
+    <h3>Changes</h3>
+    <p>If these terms change, the new version will be posted on this page with a new date. Continuing to use Gary after a change means you accept the new terms.</p>
+
+    <h3>Questions</h3>
+    <p>Email <a href="mailto:garydoesit@muse.ai">garydoesit@muse.ai</a>.</p>
+  </section>
+
+  <footer>
+    <p>Gary is an independent project and is not affiliated with Hevy.</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
